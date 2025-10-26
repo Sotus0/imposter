@@ -1,0 +1,53 @@
+
+:root{
+  --bg:#0b1020;
+  --card:#101a33;
+  --text:#eaf3ff;
+  --muted:#a8b3cf;
+  --acc:#00e5ff;
+  --acc2:#7c4dff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:system-ui,Segoe UI,Prompt,sans-serif;background:radial-gradient(1200px 600px at 20% 0%,#142042,transparent),var(--bg);color:var(--text)}
+h1,h2,h3{margin:0 0 .4rem 0}
+header{padding:1rem 1.2rem;border-bottom:1px solid #1c2b55;background:linear-gradient(90deg,#0d1630,#0b1020)}
+footer{padding:1rem;text-align:center;color:var(--muted)}
+#app{max-width:1000px;margin:0 auto}
+.card{background:var(--card);border:1px solid #223160;border-radius:14px;padding:1rem;margin:1rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.space{justify-content:space-between}
+.hidden{display:none}
+.panel{min-width:260px;flex:1}
+input,select,button{background:#0e1730;color:var(--text);border:1px solid #2a3b73;border-radius:10px;padding:.6rem .8rem}
+button{cursor:pointer;background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#021028;font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(1)}
+ul{list-style:none;padding:0}
+.badge{background:#e22;color:#fff;padding:.2rem .5rem;border-radius:6px;margin-left:.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;margin-top:.6rem}
+.player{padding:.6rem;border:1px solid #2a3b73;border-radius:10px;background:#0d152c}
+.player .me{font-style:italic;color:var(--muted)}
+small{color:var(--muted)}
+
+
+/* ===== Mobile-first tweaks ===== */
+@media (max-width: 640px){
+  header{padding:.8rem}
+  .card{margin:.6rem;padding:.8rem;border-radius:12px}
+  h1{font-size:1.4rem}
+  h2{font-size:1.2rem}
+  h3{font-size:1rem}
+  input,select,button{font-size:1rem;padding:.8rem;border-radius:12px}
+  button{min-height:44px;min-width:44px}
+  .row{gap:.5rem}
+  .panel{min-width:100%;}
+  .grid{grid-template-columns:repeat(2, minmax(0,1fr));}
+  #hintInput{flex:1}
+}
+
+/* Sticky bottom action on mobile */
+@media (max-width: 640px){
+  #phaseClue .row{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(16,26,51,0),#101a33 40%);padding-bottom:.5rem}
+}
+
+/* Larger tap targets for player vote buttons */
+.player{min-height:64px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}

@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="manifest" href="manifest.json">
+  <title>Imposter Web</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Imposter Web</h1>
+      <small>Spot the Fake by giving clues ✨</small>
+    </header>
+
+    <section id="auth">
+      <div class="card">
+        <label>ชื่อเล่น</label>
+        <input id="nickname" placeholder="เช่น Mos" maxlength="18" />
+        <div class="row">
+          <button id="createBtn">สร้างห้องใหม่</button>
+          <input id="roomInput" placeholder="รหัสห้อง (เช่น ABC123)" maxlength="6" />
+          <button id="joinBtn">เข้าร่วม</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="lobby" class="hidden">
+      <div class="card">
+        <div class="row space">
+          <div>
+            <h2>ห้อง: <span id="roomId"></span></h2>
+            <div>สถานะ: <span id="status"></span></div>
+          </div>
+          <div>
+            <button id="copyBtn">คัดลอกรหัส</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="panel">
+            <h3>ผู้เล่น</h3>
+            <ul id="players"></ul>
+          </div>
+
+          <div class="panel">
+            <h3>การตั้งค่า (โฮสต์เท่านั้น)</h3>
+            <label>จำนวนรอบ (1-10)</label>
+            <input type="number" id="maxRounds" min="1" max="10" value="5" />
+            <label>หมวดหมู่</label>
+            <select id="category">
+              <option value="">สุ่ม</option>
+              <option>Party time</option>
+              <option>Celebrities</option>
+              <option>Food</option>
+              <option>Spicy</option>
+              <option>Animals</option>
+              <option>Movies</option>
+              <option>Places</option>
+              <option>Games</option>
+              <option>Objects</option>
+            </select>
+            <button id="saveConfig">บันทึก</button>
+            <button id="startGame">เริ่มเกม</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="card">
+        <div class="row space">
+          <div>
+            <h2>รอบที่ <span id="roundNum">1</span> / <span id="roundMax">5</span></h2>
+            <div>หมวด: <b id="categoryName">-</b></div>
+            <div>คำของฉัน: <b id="yourWord">-</b> <small id="imposterBadge" class="badge hidden">ฉันคือ Imposter!</small></div>
+          </div>
+          <div>
+            <button id="toLobby">ออกสู่ล็อบบี้</button>
+          </div>
+        </div>
+
+        <div id="phaseClue">
+          <h3>ให้คำใบ้ (ทีละคน) — ผู้เล่นปัจจุบัน: <span id="currentTurn">-</span> <span id="timer"></span></h3>
+          <div class="row">
+            <input id="hintInput" placeholder="พิมพ์คำใบ้ของคุณ (1-2 คำ)" maxlength="80" />
+            <button id="sendHint">ส่งคำใบ้</button>
+          </div>
+          <ul id="hints"></ul>
+        </div>
+
+        <div id="phaseVote" class="hidden">
+          <h3>โหวตว่าใครคือ Imposter <span id="timerVote"></span></h3>
+          <div id="voteGrid" class="grid"></div>
+        </div>
+
+        <div id="phaseReveal" class="hidden">
+          <h3>เฉลย</h3>
+          <div id="revealBox"></div>
+          <button id="nextRound">รอบถัดไป</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <small>Made for friends • รองรับมือถือ • ใช้ Socket.IO</small>
+    </footer>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="client.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", ()=>{
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "Party time": [
+    "Birthday",
+    "Dance",
+    "Confetti",
+    "DJ",
+    "Karaoke",
+    "Balloon"
+  ],
+  "Celebrities": [
+    "Taylor Swift",
+    "Keanu Reeves",
+    "Beyoncé",
+    "Zendaya",
+    "Tom Holland",
+    "Rihanna"
+  ],
+  "Food": [
+    "Pizza",
+    "Sushi",
+    "Hamburger",
+    "Pad Thai",
+    "Som Tam",
+    "Ice Cream"
+  ],
+  "Spicy": [
+    "Chili",
+    "Wasabi",
+    "Pepper",
+    "Tom Yum",
+    "Kimchi",
+    "Curry"
+  ],
+  "Animals": [
+    "Elephant",
+    "Tiger",
+    "Cat",
+    "Dog",
+    "Giraffe",
+    "Whale"
+  ],
+  "Movies": [
+    "Inception",
+    "Titanic",
+    "Avatar",
+    "The Matrix",
+    "Jurassic Park",
+    "Frozen"
+  ],
+  "Places": [
+    "Paris",
+    "Bangkok",
+    "New York",
+    "Tokyo",
+    "London",
+    "Rome"
+  ],
+  "Games": [
+    "Chess",
+    "Monopoly",
+    "Minecraft",
+    "Fortnite",
+    "Among Us",
+    "Mario Kart"
+  ],
+  "Objects": [
+    "Laptop",
+    "Bicycle",
+    "Umbrella",
+    "Backpack",
+    "Camera",
+    "Smartphone"
+  ]
+}
